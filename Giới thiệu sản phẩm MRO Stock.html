@@ -87,6 +87,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--topbar-h) + 22px);
+  overflow-x: clip;
 }
 body {
   margin: 0;
@@ -97,6 +98,14 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+.table-wrap, .svg-wrap {
+  -webkit-overflow-scrolling: touch;
 }
 body.intro-active { overflow: hidden; }
 body.lightbox-active { overflow: hidden; }
@@ -1216,6 +1225,7 @@ body.lightbox-active { overflow: hidden; }
 .portal-main {
   width: 100%;
   max-width: 1080px;
+  min-width: 0;
   margin: 0 auto;
   padding: 30px 42px 96px;
 }
@@ -1991,7 +2001,8 @@ details.portal-acc[open] > summary::after {
 
 /* Responsive Breakpoints */
 @media (max-width: 1120px) {
-  .portal-shell { grid-template-columns: 1fr; }
+  .portal-shell { grid-template-columns: minmax(0, 1fr); }
+  .portal-main, .portal-section, .portal-hero { min-width: 0; max-width: 100%; }
   .mobile-menu-btn { display: inline-flex; }
   .header-she-divider, .header-she-logo { display: none; }
   .portal-sidebar {
@@ -2001,21 +2012,27 @@ details.portal-acc[open] > summary::after {
     width: 300px;
     max-width: 85vw;
     height: calc(100vh - var(--topbar-h));
+    height: calc(100dvh - var(--topbar-h));
     z-index: 1100;
     transform: translateX(-104%);
     transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     box-shadow: var(--shadow-lg);
   }
   .portal-sidebar.is-open { transform: translateX(0); }
+  .toc-link {
+    min-height: 40px;
+    padding: 9px 10px;
+    align-items: center;
+  }
   .portal-main { padding: 24px 24px 80px; }
   .slide-split, .portal-hero-grid, .team-thankyou-grid { grid-template-columns: 1fr; gap: 22px; }
-  .slide-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slide-grid-3, .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 780px) {
   .portal-header { padding: 0 14px; gap: 10px; }
   .header-sub, .hdr-btn-label { display: none; }
   .intro-topbar, .intro-controls { padding: 12px 18px; }
-  .intro-slide { padding: 18px 18px 20px; align-items: flex-start; }
+  .intro-slide { padding: 18px 18px 20px; align-items: flex-start; -webkit-overflow-scrolling: touch; }
   .slide-grid-2, .slide-grid-3, .slide-status-split,
   .grid-2, .grid-3, .grid-4, .prompt-grid { grid-template-columns: 1fr; }
   .slide-brand-lockup, .portal-hero-lockup, .mascot-companion-box, .team-brand-showcase {
@@ -2026,6 +2043,253 @@ details.portal-acc[open] > summary::after {
   .portal-main { padding: 16px 14px 72px; }
   .lb-stage { padding: 14px 12px; }
   .lb-nav { top: auto; bottom: 14px; transform: none; }
+}
+
+/* Mobile Portrait (360x800, 375x667, 393x852, 440x956) */
+@media (max-width: 640px) {
+  :root { --topbar-h: 106px; }
+  .portal-header {
+    height: auto;
+    min-height: var(--topbar-h);
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .header-left {
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+  }
+  .mobile-menu-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .header-logo, .header-logo img {
+    width: 32px;
+    height: 32px;
+  }
+  .header-title { font-size: 13.5px; }
+  .header-actions { gap: 6px; }
+  .hdr-btn {
+    height: 38px;
+    min-width: 38px;
+    padding: 0 9px;
+  }
+  .hdr-icon-btn {
+    width: 38px;
+    padding: 0;
+  }
+  .search-shell {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: 100%;
+  }
+  .search-box { height: 40px; }
+  .search-dropdown { max-height: 55vh; }
+
+  /* Part A Intro Overlay — Mobile Portrait */
+  .intro-topbar {
+    padding: 10px 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .intro-brand { gap: 8px; min-width: 0; }
+  .intro-brand-mark, .intro-brand-mark img {
+    width: 34px;
+    height: 34px;
+  }
+  .intro-brand-name { font-size: 13px; }
+  .intro-brand-unit { font-size: 10px; }
+  .intro-top-actions { gap: 6px; }
+  .intro-counter {
+    font-size: 11px;
+    padding: 4px 9px;
+  }
+  .intro-btn-ghost {
+    min-height: 38px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  .intro-btn-primary {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 18px;
+    font-size: 14px;
+  }
+  .intro-slide {
+    padding: 16px 14px 20px;
+    align-items: flex-start;
+  }
+  .slide-title {
+    font-size: clamp(21px, 6vw, 30px);
+    line-height: 1.2;
+  }
+  .slide-subtitle {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .slide-project-logo, .portal-project-logo { width: 64px; }
+  .slide5-mascot { width: 62px; height: 62px; }
+  .slide6-team-strip { flex-wrap: wrap; gap: 10px; }
+  .slide6-team-thumb { width: 88px; }
+  .slide6-mini-logo { width: 44px; }
+  .intro-status-note { display: none; }
+  .intro-controls {
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+    justify-content: center;
+  }
+  .intro-dots { gap: 10px; }
+  .intro-dot {
+    width: 10px;
+    height: 10px;
+    position: relative;
+  }
+  .intro-dot::before {
+    content: "";
+    position: absolute;
+    inset: -8px -6px;
+  }
+  .intro-nav-group {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .intro-nav-group .intro-btn-ghost {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 8px;
+  }
+
+  /* Portal Content — Mobile Portrait */
+  .portal-main { padding: 14px 12px 72px; }
+  .portal-hero { padding: 20px 16px; border-radius: 14px; }
+  .portal-section { padding: 18px 14px; border-radius: 14px; margin-bottom: 16px; }
+  .portal-section h2 { font-size: 18px; }
+  .portal-section h3 { font-size: 15.5px; }
+  .sec-header { gap: 10px; }
+  .sec-num { width: 32px; height: 32px; font-size: 13px; }
+  .step-list > li {
+    padding: 11px 12px 11px 44px;
+    font-size: 14px;
+  }
+  .step-list > li::before {
+    left: 10px;
+    top: 11px;
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+  .table-wrap::before {
+    content: "← Vuốt ngang để xem đầy đủ bảng →";
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 6px 12px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  table {
+    min-width: 520px;
+    font-size: 12.5px;
+  }
+  th, td { padding: 8px 10px; }
+  .svg-wrap { padding: 12px; }
+  .svg-wrap::before {
+    content: "← Vuốt ngang để xem toàn bộ sơ đồ →";
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748B;
+    margin-bottom: 8px;
+  }
+  .svg-wrap svg { min-width: 580px; }
+  details.portal-acc > summary {
+    min-height: 44px;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  .acc-toolbar { flex-wrap: wrap; }
+  .acc-mini-btn {
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+  .team-brand-showcase {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  .team-brand-showcase .team-mascot-cel { margin-left: 0; }
+  .mascot-companion-box { padding: 14px; gap: 12px; }
+  .mascot-companion-box img { width: 64px; height: 64px; }
+  .portal-footer { padding: 20px 16px; }
+  .lb-header { padding: 10px 14px; }
+  .lb-stage { padding: 12px 12px 68px; }
+  .lb-nav { width: 44px; height: 44px; bottom: 12px; }
+  .lb-caption { padding: 10px 14px 14px; font-size: 12.5px; }
+  .back-to-top { right: 14px; bottom: 14px; }
+}
+
+/* Mobile Landscape (e.g., 844 x 390) */
+@media (max-height: 500px) and (min-width: 560px) {
+  :root { --topbar-h: 52px; }
+  .portal-header {
+    height: var(--topbar-h);
+    min-height: var(--topbar-h);
+    flex-wrap: nowrap;
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .search-shell {
+    order: 0;
+    flex: 1;
+    max-width: 340px;
+  }
+  .portal-main { padding: 16px 18px 64px; }
+  .portal-hero { padding: 20px 22px; }
+  .portal-hero-grid, .team-thankyou-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 18px;
+  }
+  .grid-2, .grid-3, .grid-4, .prompt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  /* Intro Overlay — Mobile Landscape */
+  .intro-topbar { padding: 8px 16px; }
+  .intro-brand-mark, .intro-brand-mark img {
+    width: 32px;
+    height: 32px;
+  }
+  .intro-slide {
+    padding: 12px 20px 14px;
+    align-items: flex-start;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-split {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .slide-grid-2, .slide-grid-3, .slide-status-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .slide-title { font-size: 22px; margin-bottom: 6px; }
+  .slide-subtitle { font-size: 13px; margin-bottom: 10px; }
+  .slide-visual-card img {
+    max-height: 210px;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+  .intro-status-note { display: none; }
+  .intro-controls { padding: 8px 16px; gap: 10px; }
+  .intro-nav-group { width: auto; }
+  .lb-stage { padding: 10px 56px; }
+  .lb-nav { top: 50%; bottom: auto; transform: translateY(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4879,13 +5143,37 @@ details.portal-acc[open] > summary::after {
     });
   });
 
-  /* Stop auto-advance on user interaction inside slide stage */
+  /* Stop auto-advance on user interaction & add touch swipe navigation inside slide stage */
   var introStage = document.getElementById("introStage");
   if (introStage) {
+    var introTouchX = null;
+    var introTouchY = null;
     introStage.addEventListener("pointerdown", function (e) {
       if (e.target && e.target.id === "introExploreBtn") return;
       if (isAutoPlaying) stopAutoPlay();
     });
+    introStage.addEventListener("touchstart", function (e) {
+      var t = e.changedTouches[0];
+      introTouchX = t.clientX;
+      introTouchY = t.clientY;
+    }, { passive: true });
+    introStage.addEventListener("touchend", function (e) {
+      if (introTouchX === null || introTouchY === null) return;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - introTouchX;
+      var dy = t.clientY - introTouchY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        stopAutoPlay();
+        if (dx < 0) {
+          if (currentSlide < slides.length - 1) showSlide(currentSlide + 1);
+          else closeIntro();
+        } else if (currentSlide > 0) {
+          showSlide(currentSlide - 1);
+        }
+      }
+      introTouchX = null;
+      introTouchY = null;
+    }, { passive: true });
   }
 
   if (replayTopBtn) replayTopBtn.addEventListener("click", openIntro);
@@ -5191,9 +5479,27 @@ details.portal-acc[open] > summary::after {
   if (lbPrevBtn) lbPrevBtn.addEventListener("click", function () { renderLightbox(lbIndex - 1); });
   if (lbNextBtn) lbNextBtn.addEventListener("click", function () { renderLightbox(lbIndex + 1); });
   if (lbStage) {
+    var lbTouchX = null;
+    var lbTouchY = null;
     lbStage.addEventListener("click", function (e) {
       if (e.target === lbStage) closeLightbox();
     });
+    lbStage.addEventListener("touchstart", function (e) {
+      var t = e.changedTouches[0];
+      lbTouchX = t.clientX;
+      lbTouchY = t.clientY;
+    }, { passive: true });
+    lbStage.addEventListener("touchend", function (e) {
+      if (lbTouchX === null || lbTouchY === null) return;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - lbTouchX;
+      var dy = t.clientY - lbTouchY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        renderLightbox(lbIndex + (dx < 0 ? 1 : -1));
+      }
+      lbTouchX = null;
+      lbTouchY = null;
+    }, { passive: true });
   }
 
   /* 8. Print Support (Expand Accordions Cleanly on Print) */

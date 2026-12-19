@@ -884,6 +884,567 @@
     text-align: center;
   }
 
+  /* Responsive Redesign — Tablet, Mobile Portrait & Mobile Landscape
+     (Desktop >= 1025px && height >= 540px remains 100% unchanged) */
+  @media (max-width: 1024px), (max-height: 539px) {
+    /* Mobile First Base (Portrait 360px–600px) */
+    html, body {
+      overflow: hidden;
+      height: 100%;
+    }
+    .viewport {
+      position: fixed;
+      inset: 0;
+      display: block;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 10px calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+    body.notes-open .viewport {
+      padding-bottom: calc(min(44vh, 240px) + 74px);
+    }
+    body.fs-clean .viewport {
+      padding: 6px 6px calc(68px + env(safe-area-inset-bottom, 0px));
+    }
+    .stage-shell {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      min-height: calc(100dvh - 86px);
+      transform: none !important;
+      border-radius: 12px;
+      overflow: visible;
+    }
+    .slide {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: auto;
+      min-height: calc(100dvh - 86px);
+      display: none;
+      border-radius: 12px;
+      overflow: hidden;
+      transform: none;
+      transition: opacity 240ms ease;
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      pointer-events: auto;
+    }
+    .slide.exit-left {
+      transform: none;
+    }
+
+    /* Slide Header / Topbar / Footer */
+    .s-topbar {
+      height: auto;
+      min-height: 44px;
+      padding: 8px 14px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .s-brand {
+      font-size: 11px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .s-topbar-right {
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .s-she-emblem {
+      width: 20px;
+      height: 20px;
+    }
+    .s-she-light {
+      height: 18px;
+    }
+    .s-kicker-pill {
+      font-size: 10px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+    .s-head {
+      padding: 14px 16px 10px;
+    }
+    .s-eyebrow {
+      font-size: 10.5px;
+      flex-wrap: wrap;
+    }
+    .s-title {
+      font-size: clamp(19px, 5vw, 26px);
+      line-height: 1.22;
+      overflow-wrap: break-word;
+    }
+    .s-sub {
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+    .s-body {
+      padding: 6px 16px 16px;
+      overflow: visible;
+      gap: 12px;
+      flex: 1 0 auto;
+    }
+    .s-foot {
+      height: auto;
+      padding: 10px 16px;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    /* Layout Stacking (override inline desktop fixed widths & heights) */
+    .row {
+      flex-direction: column;
+      gap: 12px;
+      flex: none !important;
+    }
+    .row > div,
+    .row > .col,
+    .tab-panel > div,
+    .tab-panel > .col {
+      width: 100% !important;
+      max-width: 100% !important;
+      flex: none !important;
+    }
+    .tab-panel.active {
+      flex-direction: column;
+      gap: 12px;
+    }
+    .g2, .g3, .g4, .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      height: auto !important;
+      flex: none !important;
+    }
+    .s-body > div[style*="height:"],
+    .col > div[style*="height:"] {
+      height: auto !important;
+    }
+    .card, .card-soft, .card-navy {
+      padding: 13px 14px;
+    }
+    .card-navy[style*="justify-content:space-between"] {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ct { font-size: 14.5px; }
+    .cp, .blist li { font-size: 13px; line-height: 1.48; }
+    .q-chip { font-size: 12.5px; padding: 9px 11px; }
+    .pill { white-space: normal; line-height: 1.3; }
+
+    /* Images, UI Frames, Art & Diagrams */
+    img { max-width: 100%; height: auto; }
+    .ui-box {
+      height: auto;
+    }
+    .ui-bar {
+      height: auto;
+      min-height: 30px;
+      padding: 4px 10px;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+    }
+    .ui-t {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      line-height: 1.3;
+      flex: 1 1 160px;
+    }
+    .tag-real { font-size: 9.5px; white-space: normal; }
+    .ui-pic {
+      flex: none;
+      overflow: hidden;
+    }
+    .ui-pic img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    .art-box {
+      height: auto;
+      min-height: 200px;
+    }
+    .art-box img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .s-body > div[style*="height:150px"] {
+      min-height: 150px;
+      height: auto !important;
+    }
+    .card:has(> svg[viewBox^="0 0 1160"]),
+    div:has(> svg[viewBox^="0 0 1160"]) {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      display: block !important;
+    }
+    svg[viewBox^="0 0 1160"] {
+      min-width: 600px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    svg[viewBox^="0 0 510"] {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Dark Slides (Slide 01 Hero, Slide 14 Team, Slide 15 Closing) */
+    .dark-bg {
+      object-position: center center;
+    }
+    .dark-veil {
+      background: linear-gradient(180deg, rgba(7,20,42,0.92) 0%, rgba(11,30,59,0.88) 60%, rgba(11,30,59,0.92) 100%) !important;
+    }
+    .dark-inner {
+      padding: 20px 16px 20px !important;
+      gap: 16px;
+      height: auto;
+      min-height: calc(100dvh - 86px);
+    }
+    .dark-top {
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+    }
+    .dark-unit {
+      font-size: 12px;
+      letter-spacing: 1px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dark-she-logo { height: 24px; }
+    .dark-badge { font-size: 10px; padding: 4px 10px; letter-spacing: 1px; }
+    .dark-inner div[style*="display:flex; align-items:center; gap:20px;"],
+    .dark-inner div[style*="display:flex; align-items:center; gap:18px;"],
+    .dark-inner div[style*="display:flex; align-items:center; gap:14px;"] {
+      flex-wrap: wrap;
+      gap: 12px !important;
+    }
+    .hero-h1 {
+      font-size: clamp(26px, 7.5vw, 40px) !important;
+      line-height: 1.1;
+      overflow-wrap: break-word;
+    }
+    .hero-tag {
+      font-size: clamp(14.5px, 4vw, 18px) !important;
+      margin: 10px 0 12px !important;
+      line-height: 1.35;
+    }
+    .hero-p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      max-width: 100% !important;
+    }
+    .hero-project-logo {
+      width: 60px;
+      height: 62px;
+    }
+    .dark-inner > div[style*="align-items:flex-end"] {
+      flex-direction: column;
+      align-items: stretch !important;
+      gap: 12px !important;
+    }
+    .dark-inner > div[style*="align-items:flex-end"] > span {
+      align-self: flex-start;
+      white-space: normal !important;
+    }
+    .ai-hero-card {
+      height: auto;
+      flex-direction: column;
+      text-align: center;
+      padding: 14px;
+      gap: 10px;
+    }
+    .ai-hero-mascot {
+      width: 96px;
+      height: 96px;
+    }
+    .celebrate-stage {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto;
+    }
+    .celebrate-glow {
+      width: 180px;
+      height: 180px;
+    }
+    .celebrate-mascot {
+      width: 174px;
+      height: 174px;
+    }
+    .team-cap-deck {
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 11px;
+    }
+
+    /* Interactive Tabs */
+    .s-body > div:has(> .tab-bar) {
+      flex-wrap: wrap;
+      gap: 8px !important;
+      align-items: flex-start !important;
+    }
+    .s-body > div:has(> .tab-bar) > div[style*="display:flex"] {
+      flex-wrap: wrap;
+      gap: 6px !important;
+    }
+    .tab-bar {
+      display: flex;
+      width: 100%;
+      flex: 1 0 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      flex-wrap: nowrap;
+      scrollbar-width: none;
+      gap: 4px;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    /* Floating Control Dock — Mobile Portrait */
+    .dock {
+      left: 8px;
+      right: 8px;
+      bottom: max(8px, env(safe-area-inset-bottom, 8px));
+      transform: none;
+      width: auto;
+      max-width: none;
+      justify-content: space-between;
+      padding: 5px 7px;
+      gap: 4px;
+      border-radius: 16px;
+    }
+    .dock-btn {
+      min-height: 40px;
+      height: 40px;
+      padding: 0 9px;
+      font-size: 12px;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .dock-counter {
+      padding: 0 5px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .dock .kbd,
+    .dock-sep {
+      display: none;
+    }
+    .dock-label {
+      display: none;
+    }
+    #btnFs {
+      display: none;
+    }
+
+    /* Notes Drawer, Overview Modal & Lightbox */
+    .notes-drawer {
+      height: min(44vh, 240px);
+      padding: 10px 14px 12px;
+    }
+    body.notes-open .dock {
+      bottom: calc(min(44vh, 240px) + 8px);
+    }
+    .notes-head {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .notes-title {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .notes-title > span:last-child {
+      display: none;
+    }
+    .notes-timer {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mini-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+    }
+    .overview-modal {
+      padding: 14px;
+    }
+    .ov-head {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .ov-head h2 {
+      font-size: 17px !important;
+    }
+    .ov-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .lightbox {
+      padding: 12px;
+    }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 75vh;
+    }
+  }
+
+  /* Tablet Portrait (e.g., 768 x 1024) */
+  @media (min-width: 601px) and (max-width: 1024px) and (min-height: 540px) {
+    .viewport {
+      padding: 16px 18px 80px;
+    }
+    .s-topbar { padding: 10px 24px; }
+    .s-head { padding: 16px 24px 10px; }
+    .s-body { padding: 8px 24px 18px; }
+    .s-foot { padding: 10px 24px; }
+    .g2, .g3, .g4, .hero-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ai-hero-card {
+      flex-direction: row;
+      text-align: left;
+    }
+    .ov-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .dock {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      width: auto;
+      max-width: calc(100vw - 24px);
+      padding: 6px 10px;
+      gap: 6px;
+      border-radius: 999px;
+    }
+    .dock-label { display: inline; }
+    #btnFs { display: inline-flex; }
+    .dark-inner {
+      padding: 26px 28px 24px !important;
+    }
+  }
+
+  /* Mobile Landscape (e.g., 844 x 390) */
+  @media (max-height: 539px) and (min-width: 560px) {
+    .viewport {
+      padding: 8px 12px 62px;
+    }
+    body.notes-open .viewport {
+      padding-bottom: calc(min(52vh, 175px) + 60px);
+    }
+    .stage-shell, .slide, .dark-inner {
+      min-height: calc(100dvh - 70px);
+    }
+    .dark-inner {
+      padding: 14px 20px 14px !important;
+      gap: 10px;
+    }
+    .s-topbar { padding: 6px 16px; }
+    .s-head { padding: 10px 16px 6px; }
+    .s-body { padding: 4px 16px 12px; gap: 10px; }
+    .s-foot { padding: 6px 16px; }
+    .g2, .g3, .g4, .hero-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .row {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .row > div,
+    .row > .col {
+      flex: 1 1 0 !important;
+      width: auto !important;
+      min-width: 0;
+    }
+    .tab-panel.active {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .tab-panel > div,
+    .tab-panel > .col {
+      flex: 1 1 0 !important;
+      width: auto !important;
+      min-width: 0;
+    }
+    .tab-panel[data-panel="inv-1"].active,
+    .tab-panel[data-panel="gov-1"].active,
+    .tab-panel[data-panel="gov-2"].active {
+      flex-direction: column;
+    }
+    .art-box img {
+      height: 190px;
+    }
+    .ai-hero-card {
+      flex-direction: row;
+      text-align: left;
+      padding: 10px 12px;
+    }
+    .ai-hero-mascot {
+      width: 84px;
+      height: 84px;
+    }
+    .celebrate-stage {
+      width: 176px;
+      height: 176px;
+    }
+    .celebrate-glow {
+      width: 150px;
+      height: 150px;
+    }
+    .celebrate-mascot {
+      width: 154px;
+      height: 154px;
+    }
+    .ov-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .dock {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      width: auto;
+      max-width: calc(100vw - 16px);
+      bottom: 6px;
+      padding: 4px 8px;
+      gap: 5px;
+      border-radius: 999px;
+    }
+    .dock-btn {
+      height: 36px;
+      min-height: 36px;
+      padding: 0 10px;
+    }
+    .dock-label { display: inline; }
+    #btnFs { display: inline-flex; }
+    .notes-drawer {
+      height: min(52vh, 175px);
+      padding: 8px 16px 10px;
+    }
+    body.notes-open .dock {
+      bottom: calc(min(52vh, 175px) + 6px);
+    }
+  }
+
   /* Print / Export PDF Stylesheet */
   @media print {
     @page { size: 338.67mm 190.5mm; margin: 0; }
@@ -2184,9 +2745,9 @@
 
 <!-- Floating Presentation Control Dock -->
 <nav class="dock" aria-label="Điều khiển trình chiếu">
-  <button class="dock-btn" id="btnPrev" title="Slide trước (←)">← Trước</button>
+  <button class="dock-btn" id="btnPrev" title="Slide trước (←)">← <span class="dock-label">Trước</span></button>
   <span class="dock-counter" id="slideCounter" title="Mở tổng quan Slide (G)">01 / 15</span>
-  <button class="dock-btn" id="btnNext" title="Slide tiếp (→ / Space)">Tiếp →</button>
+  <button class="dock-btn" id="btnNext" title="Slide tiếp (→ / Space)"><span class="dock-label">Tiếp</span> →</button>
   <span class="dock-sep"></span>
   <button class="dock-btn" id="btnGrid" title="Xem lưới toàn bộ 15 Slide (G)">Lưới <span class="kbd">G</span></button>
   <button class="dock-btn" id="btnNotes" title="Mở/đóng kịch bản thuyết trình (N)">Ghi chú <span class="kbd">N</span></button>
@@ -2258,8 +2819,15 @@
   const lbImg = document.getElementById('lbImg');
   const lbCap = document.getElementById('lbCap');
 
-  // Responsive 16:9 canvas scaling
+  // Responsive 16:9 canvas scaling (disabled on Tablet/Mobile responsive layout)
+  function isResponsiveMode() {
+    return window.matchMedia('(max-width: 1024px), (max-height: 539px)').matches;
+  }
   function fitStage() {
+    if (isResponsiveMode()) {
+      shell.style.transform = 'none';
+      return;
+    }
     const padX = 36;
     const padBottom = document.body.classList.contains('notes-open') ? 236 : 78;
     const padTop = 18;
@@ -2306,6 +2874,7 @@
     btnPrev.disabled = current === 0;
     btnNext.disabled = current === total - 1;
     updateNotes();
+    if (isResponsiveMode()) viewport.scrollTop = 0;
     if (overviewModal.classList.contains('open')) renderOverview();
   }
 
@@ -2437,14 +3006,41 @@
     }
   });
 
-  // Touch swipe navigation
+  // Touch swipe navigation (guard against horizontal scroll containers & modals)
   let touchX = null;
-  viewport.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  let touchY = null;
+  let touchIgnored = false;
+  function hasHorizontalScrollAncestor(el) {
+    let node = el;
+    while (node && node !== viewport) {
+      if (node.scrollWidth > node.clientWidth + 4) {
+        const ox = window.getComputedStyle(node).overflowX;
+        if (ox === 'auto' || ox === 'scroll') return true;
+      }
+      node = node.parentElement;
+    }
+    return false;
+  }
+  viewport.addEventListener('touchstart', (e) => {
+    const t = e.changedTouches[0];
+    touchX = t.clientX;
+    touchY = t.clientY;
+    touchIgnored = Boolean(
+      e.target.closest('.tab-bar, .notes-drawer, .overview-modal, .lightbox, svg') ||
+      hasHorizontalScrollAncestor(e.target)
+    );
+  }, { passive: true });
   viewport.addEventListener('touchend', (e) => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 48) goTo(current + (dx < 0 ? 1 : -1));
+    if (touchX === null || touchY === null) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchX;
+    const dy = t.clientY - touchY;
+    if (!touchIgnored && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      goTo(current + (dx < 0 ? 1 : -1));
+    }
     touchX = null;
+    touchY = null;
+    touchIgnored = false;
   }, { passive: true });
 
   // Presenter Stopwatch inside Notes Drawer
